@@ -1,13 +1,13 @@
 # MAV ROS2 Differential Drive Robot
 
-This project is a complete ROS2-based simulation and control system for a differential drive robot (MAV).  
+This project is a ROS2-based simulation and control system for a differential drive robot (MAV).  
 It focuses on control, state estimation, and sensor fusion using custom implementations and ROS2 tools.
 
 ---
 
 ## Project Overview
 
-The system is divided into three main packages:
+The system is divided into 4  main packages:
 
 ### 1. mav_description
 - Robot URDF/Xacro model
@@ -19,8 +19,8 @@ The system is divided into three main packages:
 
 ### 2. mav_controller
 - Differential drive kinematics model
-- Inverse kinematics for wheel control
-- Custom odometry estimation (no external odom libraries)
+- Inverse kinematics for control
+- Custom odometry estimation
 - Noisy controller for simulating real encoder noise
 - Joystick (PS4) teleoperation support
 
@@ -37,7 +37,7 @@ The system is divided into three main packages:
 ## Sensor Fusion Results
 
 ### Custom Kalman Filter Output
-This shows the manually implemented filter for angular stability:
+This shows the implemented filter for angular stability:
 
 ![Kalman Filter](docs/images/kalman.png)
 
@@ -50,10 +50,23 @@ This shows the fused odometry from IMU + wheel encoders:
 
 ---
 
+## 4. real_mav 
+
+- simple serial transmitter node
+- arduino code for motor control 
+- ex. command to send in the serial topic :
+(rp0.00,lp0.00,)
+- r : right , l : left
+- p : positive , n : negative 
+- (0.00 - 13.00) rad/sec #depending on the motor
+
+---
+
+ 
 ## Key Features
 
 - Full ROS2 simulation pipeline
-- Custom kinematics and odometry implementation
+- kinematics and odometry implementation
 - Noise injection for realistic encoder behavior
 - EKF-based localization using ROS2 standard package
 - Performance comparison between custom filter and EKF
@@ -71,4 +84,4 @@ The goal is to understand:
 ---
 
 ## Author
-Abdalluh
+Abdalluh Husain
